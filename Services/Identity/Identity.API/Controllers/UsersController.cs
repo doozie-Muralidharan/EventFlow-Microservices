@@ -108,11 +108,35 @@ public class UsersController : ControllerBase
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var email = User.FindFirstValue(ClaimTypes.Email);
+        var roles = User.FindAll(ClaimTypes.Role)
+            .Select(claim => claim.Value)
+            .ToList();
 
         return Ok(new
         {
-            Id = userId,
-            Email = email
+            UserId = userId,
+            Email = email,
+            Roles = roles
+        });
+    }
+
+    [Authorize(Roles = "CUSTOMER")]
+    [HttpGet("customer-area")]
+    public IActionResult CustomerArea()
+    {
+        return Ok(new
+        {
+            Message = "Welcome to the customer area!"
+        });
+    }
+
+    [Authorize(Roles = "ORGANIZER")]
+    [HttpGet("organizer-area")]
+    public IActionResult OrganizerArea()
+    {
+        return Ok(new
+        {
+            Message = "Welcome to the organizer area!"
         });
     }
 }

@@ -45,10 +45,19 @@ public class UserService : IUserService
             Email = request.Email
         };
 
+        var customerRole = await _dbContext.Roles
+            .SingleAsync(role => role.Name == "CUSTOMER");
+
         user.PasswordHash = _passwordHasher.HashPassword(
             user,
             request.Password
         );
+
+        user.UserRoles.Add(new UserRole
+        {
+            UserId = user.Id,
+            RoleId = customerRole.Id
+        });
 
         _dbContext.Users.Add(user);
 
@@ -168,7 +177,9 @@ public class UserService : IUserService
     public async Task<UserResponse?> AuthenticateAsync(LoginRequest request)
     {
         var user = await _dbContext.Users
-            .FirstOrDefaultAsync(user => user.Email == request.Email);
+                    .Include(user => user.UserRoles)
+                    .ThenInclude(userRole => userRole.Role)
+                    .FirstOrDefaultAsync(user => user.Email == request.Email);
 
         if (user == null)
             return null;
@@ -182,13 +193,18 @@ public class UserService : IUserService
         if (result == PasswordVerificationResult.Failed)
             return null;
 
+        var Roles = user.UserRoles
+            .Select(userRole => userRole.Role.Name)
+            .ToList();
+
         return new UserResponse
         {
             Id = user.Id,
             FirstName = user.FirstName,
             LastName = user.LastName,
             Email = user.Email,
-            CreatedAt = user.CreatedAt
+            CreatedAt = user.CreatedAt,
+            Roles = Roles
         };
     }
 

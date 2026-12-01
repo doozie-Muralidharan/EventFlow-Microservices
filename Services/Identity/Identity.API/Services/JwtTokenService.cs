@@ -28,6 +28,11 @@ public class JwtTokenService : IJwtTokenService
             new(ClaimTypes.Surname, user.LastName)
         };
 
+        claims.AddRange(
+            user.Roles.Select(role =>
+                 new Claim(ClaimTypes.Role, role))
+        );
+
         var key = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(_jwtSettings.SecretKey)
         );
