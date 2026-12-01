@@ -1,0 +1,15 @@
+services:
+  identity-db:
+    image: postgres:17
+    container_name: eventflow-identity-db
+    environment:
+      POSTGRES_DB: eventflow_identity
+      POSTGRES_USER: eventflow
+      POSTGRES_PASSWORD: EventFlow_Dev_123
+    ports:
+      - "5432:5432"
+    volumes:
+      - identity_data:/var/lib/postgresql/data
+
+volumes:
+  identity_data:
