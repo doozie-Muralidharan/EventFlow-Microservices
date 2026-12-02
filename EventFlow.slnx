@@ -6,4 +6,7 @@
   <Folder Name="/Services/Identity/">
     <Project Path="Services/Identity/Identity.API/Identity.API.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Event.Tests/Event.Tests.csproj" />
+  </Folder>
 </Solution>

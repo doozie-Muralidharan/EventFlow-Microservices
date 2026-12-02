@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Event.API.Contracts;
 
-public class CreateEventRequest
+public class CreateEventRequest : IValidatableObject
 {
     [Required]
     [StringLength(150, MinimumLength = 3)]
@@ -24,4 +24,14 @@ public class CreateEventRequest
 
     [Range(typeof(decimal), "0", "10000000")]
     public decimal TicketPrice { get; set; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (StartDate >= EndDate)
+        {
+            yield return new ValidationResult(
+                "Start date must be earlier than end date.",
+                new[] { nameof(StartDate), nameof(EndDate) });
+        }
+    }
 }
