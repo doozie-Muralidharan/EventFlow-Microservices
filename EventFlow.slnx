@@ -6,6 +6,9 @@
   <Folder Name="/Services/Identity/">
     <Project Path="Services/Identity/Identity.API/Identity.API.csproj" />
   </Folder>
+  <Folder Name="/Services/Inventory/">
+    <Project Path="Services/Inventory/Inventory.API/Inventory.API.csproj" />
+  </Folder>
   <Folder Name="/Tests/">
     <Project Path="Tests/Event.Tests/Event.Tests.csproj" />
   </Folder>
